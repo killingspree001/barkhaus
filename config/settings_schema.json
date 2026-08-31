@@ -1,0 +1,27 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Barkhaus",
+    "theme_version": "1.0.0",
+    "theme_author": "killingspree001",
+    "theme_documentation_url": "https://github.com/killingspree001/barkhaus",
+    "theme_support_url": "https://github.com/killingspree001/barkhaus/issues"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Tagline",
+        "default": "Gear for the long walk"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_quick_add",
+        "label": "Show quick add on product cards",
+        "default": true
+      }
+    ]
+  }
+]

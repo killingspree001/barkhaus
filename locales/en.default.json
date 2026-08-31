@@ -1,0 +1,71 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart",
+    "email": "Email",
+    "page": "Page",
+    "tagged": "Tagged",
+    "back": "Back to shop",
+    "quantity": "Quantity"
+  },
+  "product": {
+    "add": "Add to cart",
+    "sold_out": "Sold out",
+    "sale": "Sale",
+    "new": "New",
+    "buy_now": "Buy it now",
+    "description": "Details",
+    "shipping": "Shipping and returns",
+    "care": "Care",
+    "sku": "SKU",
+    "in_stock": "In stock, ships tomorrow",
+    "low_stock": "Low stock",
+    "unavailable": "Unavailable",
+    "you_may_like": "Goes well with"
+  },
+  "collection": {
+    "count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "sort": "Sort by",
+    "featured": "Featured",
+    "price_low": "Price, low to high",
+    "price_high": "Price, high to low",
+    "newest": "Newest",
+    "none": "Nothing here yet. Try another category."
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "subtotal": "Subtotal",
+    "note": "Order note",
+    "checkout": "Checkout",
+    "continue": "Keep shopping",
+    "remove": "Remove",
+    "tax_note": "Shipping and taxes are worked out at checkout."
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search collars, beds, leads",
+    "submit": "Search",
+    "results": "Results for",
+    "none": "No matches. Try a shorter word."
+  },
+  "error": {
+    "title": "That page ran off",
+    "body": "The link is broken or the page has moved. The good stuff is still here.",
+    "cta": "Back to the shop"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "thanks": "Thanks, we will come back to you within one working day."
+  }
+}
