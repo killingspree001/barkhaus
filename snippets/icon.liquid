@@ -1,0 +1,70 @@
+{% doc %}
+  Single inline icon. Everything is drawn on a 24 grid with a 1.6 stroke so the
+  whole set stays optically even.
+
+  @param {string} name - which glyph to draw
+  @param {number} [size] - pixel box, defaults to 20
+{% enddoc %}
+
+{% liquid
+  assign s = size | default: 20
+%}
+
+<svg
+  width="{{ s }}"
+  height="{{ s }}"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {%- case name -%}
+    {%- when 'search' -%}
+      <circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" />
+    {%- when 'user' -%}
+      <circle cx="12" cy="8" r="3.6" /><path d="M4.8 20c.6-3.7 3.6-6 7.2-6s6.6 2.3 7.2 6" />
+    {%- when 'bag' -%}
+      <path d="M5.4 7.5h13.2l-1 12.1H6.4L5.4 7.5Z" /><path d="M8.9 10V6.9a3.1 3.1 0 0 1 6.2 0V10" />
+    {%- when 'menu' -%}
+      <path d="M3.5 7h17M3.5 12h17M3.5 17h11" />
+    {%- when 'close' -%}
+      <path d="M6 6l12 12M18 6 6 18" />
+    {%- when 'arrow' -%}
+      <path d="M4.5 12h15M13.5 6l6 6-6 6" />
+    {%- when 'truck' -%}
+      <path d="M2.8 6.6h10.6v9.7H2.8z" /><path d="M13.4 10.2h3.7l3.1 3v3.1h-6.8z" />
+      <circle cx="7" cy="18.4" r="1.9" /><circle cx="16.6" cy="18.4" r="1.9" />
+    {%- when 'refresh' -%}
+      <path d="M20 12a8 8 0 1 1-2.6-5.9" /><path d="M20.2 4.2v4.4h-4.4" />
+    {%- when 'shield' -%}
+      <path d="M12 3.2 19 6v5.4c0 4-2.8 7.4-7 9.4-4.2-2-7-5.4-7-9.4V6l7-2.8Z" /><path d="m9 12 2.2 2.2L15.2 10" />
+    {%- when 'paw' -%}
+      <ellipse cx="7.3" cy="9.4" rx="1.9" ry="2.4" /><ellipse cx="16.7" cy="9.4" rx="1.9" ry="2.4" />
+      <ellipse cx="10.4" cy="5.9" rx="1.7" ry="2.1" /><ellipse cx="13.6" cy="5.9" rx="1.7" ry="2.1" />
+      <path d="M12 13c2.9 0 5 1.8 5 4.1 0 1.9-1.6 3.1-3.6 3.1h-2.8c-2 0-3.6-1.2-3.6-3.1C7 14.8 9.1 13 12 13Z" />
+    {%- when 'check' -%}
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    {%- when 'star' -%}
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="m12 3.6 2.5 5.3 5.7.8-4.1 4.1 1 5.8-5.1-2.8-5.1 2.8 1-5.8L3.8 9.7l5.7-.8L12 3.6Z"
+      />
+    {%- when 'leaf' -%}
+      <path d="M20 4c0 9-5.2 13.4-11.2 13.4A4.8 4.8 0 0 1 4 12.6C4 6.9 11.4 4 20 4Z" /><path d="M4.5 20c2.4-4 5.6-6.8 9.5-8.6" />
+    {%- when 'instagram' -%}
+      <rect x="4" y="4" width="16" height="16" rx="4.6" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.9" cy="7.1" r=".9" fill="currentColor" />
+    {%- when 'tiktok' -%}
+      <path d="M14.4 4v9.9a3.4 3.4 0 1 1-3.4-3.4" /><path d="M14.4 4c.4 2.4 2 3.9 4.6 4.1" />
+    {%- when 'youtube' -%}
+      <rect x="3" y="6" width="18" height="12" rx="3.6" /><path d="m10.6 9.7 4.4 2.3-4.4 2.3V9.7Z" fill="currentColor" />
+    {%- when 'pin' -%}
+      <path d="M12 21s6.5-5.6 6.5-10.4A6.5 6.5 0 0 0 5.5 10.6C5.5 15.4 12 21 12 21Z" /><circle cx="12" cy="10.4" r="2.4" />
+    {%- else -%}
+      <circle cx="12" cy="12" r="8" />
+  {%- endcase -%}
+</svg>

@@ -1,0 +1,34 @@
+{% doc %}
+  Barkhaus lockup. The mark is a doghouse cut from a single shape, with the
+  doorway knocked out so it stays readable at 24px. Colour is inherited.
+
+  @param {string} [size] - 'sm' shrinks the wordmark for the drawer and footer.
+{% enddoc %}
+
+{% liquid
+  assign mark = 30
+  assign word = 21
+  if size == 'sm'
+    assign mark = 26
+    assign word = 18
+  endif
+%}
+
+<span class="logo">
+  <svg
+    class="logo__mark"
+    width="{{ mark }}"
+    height="{{ mark }}"
+    viewBox="0 0 32 32"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M16 1.6 30.4 12.7V30.4H1.6V12.7L16 1.6ZM16 15.1c-2.9 0-5.2 2.3-5.2 5.2v10.1h10.4V20.3c0-2.9-2.3-5.2-5.2-5.2ZM16 8.05a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1Z"
+    />
+  </svg>
+  <span class="logo__word" style="font-size: {{ word }}px;">barkhaus</span>
+</span>
