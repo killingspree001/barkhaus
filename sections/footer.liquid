@@ -1,0 +1,105 @@
+<footer class="foot">
+  <div class="wrap wrap--wide">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        {% render 'logo', size: 'sm' %}
+        <p class="foot__blurb">{{ section.settings.blurb }}</p>
+
+        <div class="foot__social">
+          <a href="{{ section.settings.instagram }}" aria-label="Instagram">
+            {% render 'icon', name: 'instagram', size: 17 %}
+          </a>
+          <a href="{{ section.settings.tiktok }}" aria-label="TikTok">
+            {% render 'icon', name: 'tiktok', size: 17 %}
+          </a>
+          <a href="{{ section.settings.youtube }}" aria-label="YouTube">
+            {% render 'icon', name: 'youtube', size: 17 %}
+          </a>
+        </div>
+      </div>
+
+      {% for block in section.blocks %}
+        <div {{ block.shopify_attributes }}>
+          <p class="foot__h">{{ block.settings.heading }}</p>
+          <div class="foot__links">
+            <a href="{{ block.settings.url_1 }}">{{ block.settings.label_1 }}</a>
+            <a href="{{ block.settings.url_2 }}">{{ block.settings.label_2 }}</a>
+            <a href="{{ block.settings.url_3 }}">{{ block.settings.label_3 }}</a>
+            <a href="{{ block.settings.url_4 }}">{{ block.settings.label_4 }}</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="foot__bar">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.rights }}</span>
+      <span class="foot__pay">
+        <span>VISA</span>
+        <span>MC</span>
+        <span>AMEX</span>
+        <span>PAYPAL</span>
+        <span>APPLE PAY</span>
+      </span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "blurb",
+      "label": "Blurb",
+      "default": "Dog gear built in small runs, tested on long walks, and backed for two years."
+    },
+    {
+      "type": "text",
+      "id": "rights",
+      "label": "Rights line",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "text",
+      "id": "instagram",
+      "label": "Instagram",
+      "default": "https://instagram.com"
+    },
+    {
+      "type": "text",
+      "id": "tiktok",
+      "label": "TikTok",
+      "default": "https://tiktok.com"
+    },
+    {
+      "type": "text",
+      "id": "youtube",
+      "label": "YouTube",
+      "default": "https://youtube.com"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Link column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        { "type": "text", "id": "label_1", "label": "Link 1 label", "default": "All gear" },
+        { "type": "url", "id": "url_1", "label": "Link 1" },
+        { "type": "text", "id": "label_2", "label": "Link 2 label", "default": "Collars" },
+        { "type": "url", "id": "url_2", "label": "Link 2" },
+        { "type": "text", "id": "label_3", "label": "Link 3 label", "default": "Leads" },
+        { "type": "url", "id": "url_3", "label": "Link 3" },
+        { "type": "text", "id": "label_4", "label": "Link 4 label", "default": "Beds" },
+        { "type": "url", "id": "url_4", "label": "Link 4" }
+      ]
+    }
+  ]
+}
+{% endschema %}

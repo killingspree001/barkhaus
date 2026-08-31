@@ -1,0 +1,80 @@
+<section class="section section--tight">
+  <div class="wrap wrap--wide">
+    <div class="news">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="h-md">{{ section.settings.title }}</h2>
+      </div>
+
+      <div>
+        {% form 'customer' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="news__form">
+            <label class="visually-hidden" for="news-email">{{ 'general.email' | t }}</label>
+            <input
+              class="news__input"
+              id="news-email"
+              type="email"
+              name="contact[email]"
+              placeholder="{{ section.settings.placeholder }}"
+              autocomplete="email"
+              required
+            >
+            <button class="btn btn--light" type="submit">{{ section.settings.cta }}</button>
+          </div>
+
+          {% if form.posted_successfully? %}
+            <p class="news__fine">{{ section.settings.success }}</p>
+          {% else %}
+            <p class="news__fine">{{ section.settings.fine }}</p>
+          {% endif %}
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Barkhaus letter"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Restocks, field notes, and $10 off your first order"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder",
+      "default": "you@email.com"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button",
+      "default": "Join"
+    },
+    {
+      "type": "text",
+      "id": "fine",
+      "label": "Fine print",
+      "default": "One email a fortnight. Unsubscribe whenever."
+    },
+    {
+      "type": "text",
+      "id": "success",
+      "label": "Success message",
+      "default": "You are in. Check your inbox for the code."
+    }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

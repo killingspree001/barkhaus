@@ -1,0 +1,60 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {},
+      "blocks": {
+        "c1": {
+          "type": "column",
+          "settings": {
+            "heading": "Shop",
+            "label_1": "All gear",
+            "url_1": "/collections/all",
+            "label_2": "Walk",
+            "url_2": "/collections/walk",
+            "label_3": "Rest",
+            "url_3": "/collections/rest",
+            "label_4": "Play",
+            "url_4": "/collections/play"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "heading": "Help",
+            "label_1": "Shipping",
+            "url_1": "/pages/shipping",
+            "label_2": "Returns",
+            "url_2": "/pages/returns",
+            "label_3": "Sizing guide",
+            "url_3": "/pages/faq",
+            "label_4": "Contact us",
+            "url_4": "/pages/contact"
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "heading": "Barkhaus",
+            "label_1": "Our story",
+            "url_1": "/pages/about",
+            "label_2": "Standards",
+            "url_2": "/pages/about",
+            "label_3": "Privacy",
+            "url_3": "/pages/privacy",
+            "label_4": "Terms",
+            "url_4": "/pages/terms"
+          }
+        }
+      },
+      "block_order": ["c1", "c2", "c3"]
+    }
+  },
+  "order": ["newsletter", "footer"]
+}

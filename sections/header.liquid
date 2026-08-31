@@ -1,0 +1,107 @@
+<header class="head">
+  <div class="wrap">
+    <div class="head__row">
+      <button
+        class="icon-btn head__burger"
+        type="button"
+        aria-label="{{ 'general.menu' | t }}"
+        data-open-drawer
+      >
+        {% render 'icon', name: 'menu', size: 22 %}
+      </button>
+
+      <a href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+        {% render 'logo' %}
+      </a>
+
+      <nav class="head__nav">
+        {% for block in section.blocks %}
+          <a href="{{ block.settings.url }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+        {% endfor %}
+      </nav>
+
+      <div class="head__tools">
+        <a class="icon-btn" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">
+          {% render 'icon', name: 'search' %}
+        </a>
+        <a class="icon-btn" href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}">
+          {% render 'icon', name: 'user' %}
+        </a>
+        <a class="icon-btn" href="{{ routes.cart_url }}" aria-label="{{ 'general.cart' | t }}">
+          {% render 'icon', name: 'bag' %}
+          {% if cart.item_count > 0 %}
+            <span class="icon-btn__count">{{ cart.item_count }}</span>
+          {% endif %}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<dialog class="drawer" data-drawer>
+  <div class="drawer__inner">
+    <div class="drawer__top">
+      {% render 'logo', size: 'sm' %}
+      <button class="icon-btn" type="button" aria-label="{{ 'general.close' | t }}" data-close-drawer>
+        {% render 'icon', name: 'close', size: 22 %}
+      </button>
+    </div>
+
+    <nav class="drawer__nav">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.url }}">{{ block.settings.label }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="drawer__foot">
+      {{ section.settings.drawer_note }}
+    </div>
+  </div>
+</dialog>
+
+{% javascript %}
+  const drawer = document.querySelector('[data-drawer]');
+
+  if (drawer) {
+    document.querySelector('[data-open-drawer]')?.addEventListener('click', () => drawer.showModal());
+    drawer.querySelector('[data-close-drawer]')?.addEventListener('click', () => drawer.close());
+
+    // clicking the backdrop closes it, clicking the panel does not
+    drawer.addEventListener('click', (event) => {
+      if (event.target === drawer) drawer.close();
+    });
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "drawer_note",
+      "label": "Drawer note",
+      "default": "Free shipping over $60. Thirty day returns, no questions."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Nav link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Shop"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
