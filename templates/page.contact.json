@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-contact",
+      "blocks": {
+        "f1": { "type": "fact", "settings": { "icon": "pin", "title": "Workshop", "sub": "Unit 4, Bankside, Leeds LS10" } },
+        "f2": { "type": "fact", "settings": { "icon": "truck", "title": "Order help", "sub": "help@barkhaus.co, replies in a day" } },
+        "f3": { "type": "fact", "settings": { "icon": "refresh", "title": "Returns", "sub": "Thirty days, chewed or not" } }
+      },
+      "block_order": ["f1", "f2", "f3"]
+    }
+  },
+  "order": ["main"]
+}

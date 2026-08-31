@@ -1,0 +1,42 @@
+<section class="section">
+  <div class="wrap wrap--wide">
+    <h1 class="h-lg">{{ 'search.title' | t }}</h1>
+
+    <form class="searchbar" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="q">{{ 'search.title' | t }}</label>
+      <input
+        class="searchbar__input"
+        id="q"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'search.placeholder' | t }}"
+      >
+      <button class="btn btn--ink" type="submit">{{ 'search.submit' | t }}</button>
+    </form>
+
+    {% if search.performed %}
+      {% if search.results_count > 0 %}
+        <p class="muted" style="margin-bottom: 24px;">
+          {{ 'search.results' | t }} &ldquo;{{ search.terms }}&rdquo; &mdash; {{ search.results_count }}
+        </p>
+        <div class="pgrid">
+          {% for item in search.results %}
+            {% if item.object_type == 'product' %}
+              {% render 'product-card', product: item %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="lede">{{ 'search.none' | t }}</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search",
+  "settings": []
+}
+{% endschema %}

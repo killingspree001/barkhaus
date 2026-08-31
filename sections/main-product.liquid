@@ -1,0 +1,281 @@
+{% liquid
+  assign variant = product.selected_or_first_available_variant
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+%}
+
+<section class="section pdp">
+  <div class="wrap wrap--wide">
+    <nav class="crumbs">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span>/</span>
+      <a href="{{ routes.all_products_collection_url }}">All gear</a>
+      <span>/</span>
+      <span class="muted">{{ product.title }}</span>
+    </nav>
+
+    <div class="pdp__grid">
+      <div class="pdp__media">
+        <div class="pdp__stage">
+          <span class="ratio ratio--square">
+            {% if product.featured_image %}
+              {{
+                product.featured_image
+                | image_url: width: 1400
+                | image_tag:
+                  widths: '600, 900, 1400',
+                  sizes: '(max-width: 899px) 100vw, 52vw',
+                  loading: 'eager',
+                  fetchpriority: 'high',
+                  alt: product.featured_image.alt | default: product.title,
+                  id: 'pdp-main'
+              }}
+            {% else %}
+              {{ 'product-1' | placeholder_svg_tag }}
+            {% endif %}
+          </span>
+        </div>
+
+        {% if product.images.size > 1 %}
+          <div class="pdp__thumbs">
+            {% for image in product.images limit: 6 %}
+              <button
+                class="pdp__thumb"
+                type="button"
+                data-src="{{ image | image_url: width: 1400 }}"
+                aria-label="View image {{ forloop.index }}"
+              >
+                <span class="ratio ratio--square">
+                  {{ image | image_url: width: 220 | image_tag: widths: '120, 220', sizes: '80px', loading: 'lazy', alt: image.alt | default: product.title }}
+                </span>
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="pdp__info">
+        <div class="pdp__flags">
+          {% if on_sale %}<span class="tag tag--clay">{{ 'product.sale' | t }}</span>{% endif %}
+          {% if product.tags contains 'new' %}<span class="tag tag--moss">{{ 'product.new' | t }}</span>{% endif %}
+        </div>
+
+        <h1 class="h-md">{{ product.title }}</h1>
+
+        <p class="stars">
+          <span class="stars__row">
+            {% for i in (1..5) %}{% render 'icon', name: 'star', size: 14 %}{% endfor %}
+          </span>
+          {{ product.metafields.demo.reviews | default: 128 }} reviews
+        </p>
+
+        <p class="pdp__price">
+          <span id="pdp-price">{{ variant.price | money }}</span>
+          {% if on_sale %}<span class="card__was">{{ product.compare_at_price | money }}</span>{% endif %}
+        </p>
+
+        {% if product.description != blank %}
+          <div class="pdp__blurb rte">{{ product.description }}</div>
+        {% endif %}
+
+        {% form 'product', product, class: 'pdp__form' %}
+          {% if product.has_only_default_variant %}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+          {% else %}
+            {%- comment -%}
+              One radio per variant, all named id, so the picker submits a real
+              variant without any javascript. Price swaps on change as a nicety.
+            {%- endcomment -%}
+            <fieldset class="opt">
+              <legend class="opt__legend">{{ product.options.first }}</legend>
+              <div class="opt__row">
+                {% for v in product.variants %}
+                  <input
+                    class="opt__input visually-hidden"
+                    type="radio"
+                    id="v-{{ v.id }}"
+                    name="id"
+                    value="{{ v.id }}"
+                    data-price="{{ v.price | money }}"
+                    {% if v.id == variant.id %}
+                      checked
+                    {% endif %}
+                    {% unless v.available %}
+                      disabled
+                    {% endunless %}
+                  >
+                  <label class="opt__chip" for="v-{{ v.id }}">{{ v.title }}</label>
+                {% endfor %}
+              </div>
+            </fieldset>
+          {% endif %}
+
+          <div class="pdp__buy">
+            <div class="qty">
+              <button type="button" data-qty="-1" aria-label="Less">&minus;</button>
+              <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'general.quantity' | t }}">
+              <button type="button" data-qty="1" aria-label="More">+</button>
+            </div>
+
+            <button
+              class="btn btn--ink btn--block"
+              type="submit"
+              name="add"
+              {% unless product.available %}
+                disabled
+              {% endunless %}
+            >
+              {% if product.available %}
+                {{ 'product.add' | t }}
+              {% else %}
+                {{ 'product.sold_out' | t }}
+              {% endif %}
+            </button>
+          </div>
+
+          {% if product.available %}
+            <p class="pdp__stock">
+              {% render 'icon', name: 'check', size: 15 %}
+              {{ 'product.in_stock' | t }}
+            </p>
+          {% endif %}
+        {% endform %}
+
+        {% if product.selling_plan_groups.size > 0 %}
+          <p class="pdp__stock">
+            {% render 'icon', name: 'refresh', size: 15 %}
+            Subscribe and save is available on this product at checkout.
+          </p>
+        {% endif %}
+
+        <div class="pdp__promises">
+          {% for block in section.blocks %}
+            <div class="pdp__promise" {{ block.shopify_attributes }}>
+              <span class="promise__icon">{% render 'icon', name: block.settings.icon, size: 17 %}</span>
+              <span>
+                <span class="promise__t">{{ block.settings.title }}</span>
+                <span class="promise__d">{{ block.settings.sub }}</span>
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="acc">
+          <details class="acc__item" open>
+            <summary>{{ 'product.description' | t }}</summary>
+            <div class="acc__body rte">
+              {{ section.settings.details_copy }}
+            </div>
+          </details>
+          <details class="acc__item">
+            <summary>{{ 'product.shipping' | t }}</summary>
+            <div class="acc__body rte">
+              {{ section.settings.shipping_copy }}
+            </div>
+          </details>
+          <details class="acc__item">
+            <summary>{{ 'product.care' | t }}</summary>
+            <div class="acc__body rte">
+              {{ section.settings.care_copy }}
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap wrap--wide">
+    <div class="sec-head">
+      <h2 class="h-md">{{ 'product.you_may_like' | t }}</h2>
+    </div>
+    <div class="pgrid">
+      {% assign shown = 0 %}
+      {% for item in collections.all.products %}
+        {% if item.id != product.id and shown < 4 %}
+          {% render 'product-card', product: item %}
+          {% assign shown = shown | plus: 1 %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% javascript %}
+  document.querySelectorAll('[data-qty]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const field = button.parentElement.querySelector('input');
+      const next = Number(field.value) + Number(button.dataset.qty);
+      field.value = Math.max(1, next);
+    });
+  });
+
+  const priceEl = document.getElementById('pdp-price');
+  document.querySelectorAll('.opt__input').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (priceEl && radio.dataset.price) priceEl.textContent = radio.dataset.price;
+    });
+  });
+
+  const stage = document.getElementById('pdp-main');
+  document.querySelectorAll('.pdp__thumb').forEach((thumb) => {
+    thumb.addEventListener('click', () => {
+      if (!stage) return;
+      stage.srcset = '';
+      stage.src = thumb.dataset.src;
+    });
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "details_copy",
+      "label": "Details copy",
+      "default": "<p>Cut and stitched in small runs. Marine grade brass hardware, webbing rated to 180kg, and a bar tack at every stress point.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "shipping_copy",
+      "label": "Shipping copy",
+      "default": "<p>Free delivery on orders over $60. Dispatched next working day, tracked door to door. Thirty days to send it back, chewed or not.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "care_copy",
+      "label": "Care copy",
+      "default": "<p>Machine wash at 40 in a laundry bag, hang to dry. Do not tumble. Rinse the hardware after saltwater.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Promise",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "refresh", "label": "Returns" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "paw", "label": "Paw" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "check", "label": "Check" }
+          ],
+          "default": "truck"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Free delivery" },
+        { "type": "text", "id": "sub", "label": "Subtitle", "default": "On orders over $60" }
+      ]
+    }
+  ]
+}
+{% endschema %}

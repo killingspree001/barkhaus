@@ -1,0 +1,22 @@
+<section class="section">
+  <div class="wrap">
+    <div class="oops">
+      <p class="eyebrow">404</p>
+      <h1 class="h-lg">{{ 'error.title' | t }}</h1>
+      <p class="lede">{{ 'error.body' | t }}</p>
+      <p>
+        <a class="btn btn--ink" href="{{ routes.all_products_collection_url }}">
+          {{ 'error.cta' | t }}
+          {% render 'icon', name: 'arrow', size: 17 %}
+        </a>
+      </p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "settings": []
+}
+{% endschema %}

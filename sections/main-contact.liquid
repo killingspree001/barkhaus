@@ -1,0 +1,85 @@
+<section class="section">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h1 class="h-lg">{{ page.title }}</h1>
+        <div class="doc__body rte">{{ page.content }}</div>
+
+        <div class="contact__facts">
+          {% for block in section.blocks %}
+            <div class="contact__fact" {{ block.shopify_attributes }}>
+              <span class="promise__icon">{% render 'icon', name: block.settings.icon, size: 17 %}</span>
+              <span>
+                <span class="promise__t">{{ block.settings.title }}</span>
+                <span class="promise__d">{{ block.settings.sub }}</span>
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="contact__form">
+        {% form 'contact' %}
+          {% if form.posted_successfully? %}
+            <p class="notice">{{ 'contact.thanks' | t }}</p>
+          {% endif %}
+
+          <label class="field">
+            <span class="field__label">{{ 'contact.name' | t }}</span>
+            <input class="field__input" type="text" name="contact[name]" required>
+          </label>
+
+          <label class="field">
+            <span class="field__label">{{ 'contact.email' | t }}</span>
+            <input class="field__input" type="email" name="contact[email]" autocomplete="email" required>
+          </label>
+
+          <label class="field">
+            <span class="field__label">{{ 'contact.message' | t }}</span>
+            <textarea class="field__input" name="contact[body]" rows="6" required></textarea>
+          </label>
+
+          <button class="btn btn--ink btn--block" type="submit">{{ 'contact.send' | t }}</button>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Say hello"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "refresh", "label": "Returns" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "pin", "label": "Pin" },
+            { "value": "paw", "label": "Paw" }
+          ],
+          "default": "pin"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Workshop" },
+        { "type": "text", "id": "sub", "label": "Subtitle", "default": "Unit 4, Bankside, Leeds" }
+      ]
+    }
+  ]
+}
+{% endschema %}

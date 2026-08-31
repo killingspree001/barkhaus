@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "b1": { "type": "promise", "settings": { "icon": "truck", "title": "Free delivery", "sub": "On orders over $60" } },
+        "b2": { "type": "promise", "settings": { "icon": "refresh", "title": "30 day returns", "sub": "Chewed it? Still fine" } },
+        "b3": { "type": "promise", "settings": { "icon": "shield", "title": "2 year guarantee", "sub": "On every metal part" } }
+      },
+      "block_order": ["b1", "b2", "b3"]
+    }
+  },
+  "order": ["main"]
+}
