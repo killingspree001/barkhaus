@@ -1,0 +1,6 @@
+[environments.dev]
+store = "barkhaus-smgdbgka.myshopify.com"
+
+[environments.live]
+store = "barkhaus-smgdbgka.myshopify.com"
+allow-live = true

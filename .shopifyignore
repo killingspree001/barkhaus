@@ -1,0 +1,5 @@
+README.md
+.gitignore
+shopify.theme.toml
+sed*
+*.tmp
