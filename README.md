@@ -32,4 +32,10 @@ shopify theme push -e live
 
 ## Live demo
 
-Coming soon.
+https://barkhaus-smgdbgka.myshopify.com
+
+The store runs on a development plan, so Shopify keeps a password on the storefront. Enter `pitayp` to get in.
+
+## Catalogue
+
+Eleven products across four collections (Walk, Rest, Play, Best sellers), loaded through the Admin GraphQL API with real photography, variants, compare at pricing and sale tags.
