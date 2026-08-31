@@ -1,0 +1,108 @@
+<section class="section section--tight">
+  <div class="wrap wrap--wide">
+    <div class="promo">
+      <div class="promo__media">
+        <span class="ratio">
+          {% if section.settings.image %}
+            {{
+              section.settings.image
+              | image_url: width: 1400
+              | image_tag:
+                widths: '600, 900, 1400',
+                sizes: '(max-width: 899px) 100vw, 55vw',
+                loading: 'lazy',
+                alt: section.settings.title
+            }}
+          {% else %}
+            <img
+              src="{{ 'bh-promo.jpg' | asset_url }}"
+              alt="{{ section.settings.title | escape }}"
+              width="1400"
+              height="1092"
+              loading="lazy"
+            >
+          {% endif %}
+        </span>
+      </div>
+
+      <div class="promo__body">
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="h-md">{{ section.settings.title }}</h2>
+        <p class="lede" style="color: rgba(246, 241, 232, 0.75);">{{ section.settings.body }}</p>
+
+        <ul class="promo__list">
+          {% for block in section.blocks %}
+            <li {{ block.shopify_attributes }}>
+              {% render 'icon', name: 'check', size: 17 %}
+              {{ block.settings.text }}
+            </li>
+          {% endfor %}
+        </ul>
+
+        <div>
+          <a class="btn btn--light" href="{{ section.settings.url }}">
+            {{ section.settings.cta }}
+            {% render 'icon', name: 'arrow', size: 17 %}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Split promo",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Why Barkhaus"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Made for the muddy version of your dog"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "We build in small runs with saltwater rated hardware, then we drag it through a winter before it ever gets a product page."
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button",
+      "default": "Read our standards"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Load tested to 180kg"
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Split promo" }]
+}
+{% endschema %}

@@ -1,0 +1,105 @@
+<section class="section">
+  <div class="wrap wrap--wide">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="h-lg sec-head__title">{{ section.settings.title }}</h2>
+      </div>
+      <a class="link-u" href="{{ section.settings.url }}">
+        {{ section.settings.link_label }}
+        {% render 'icon', name: 'arrow', size: 15 %}
+      </a>
+    </div>
+
+    <div class="look">
+      {% for block in section.blocks %}
+        <a class="look__item" href="{{ block.settings.url }}" {{ block.shopify_attributes }}>
+          <span class="ratio">
+            {% if block.settings.image %}
+              {{
+                block.settings.image
+                | image_url: width: 900
+                | image_tag:
+                  widths: '400, 650, 900',
+                  sizes: '(max-width: 899px) 46vw, 24vw',
+                  loading: 'lazy',
+                  alt: block.settings.caption
+              }}
+            {% else %}
+              <img
+                src="{{ block.settings.fallback | asset_url }}"
+                alt="{{ block.settings.caption | escape }}"
+                width="900"
+                height="1098"
+                loading="lazy"
+              >
+            {% endif %}
+          </span>
+          <span class="look__cap tag tag--bone">{{ block.settings.caption }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lookbook",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Out there"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Barkhaus in the wild"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text",
+      "default": "Tag us @barkhaus"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "shot",
+      "name": "Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "fallback",
+          "label": "Fallback asset file",
+          "default": "bh-look-1.jpg"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Trailhead lead"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Lookbook" }]
+}
+{% endschema %}

@@ -1,0 +1,93 @@
+<section class="section section--tight">
+  <div class="wrap wrap--wide">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="h-lg sec-head__title">{{ section.settings.title }}</h2>
+      </div>
+      <p class="stars">
+        <span class="stars__row">
+          {% for i in (1..5) %}{% render 'icon', name: 'star', size: 15 %}{% endfor %}
+        </span>
+        {{ section.settings.summary }}
+      </p>
+    </div>
+
+    <div class="revs">
+      {% for block in section.blocks %}
+        <figure class="rev" {{ block.shopify_attributes }}>
+          <span class="stars__row">
+            {% for i in (1..5) %}{% render 'icon', name: 'star', size: 14 %}{% endfor %}
+          </span>
+          <blockquote class="rev__q">{{ block.settings.quote }}</blockquote>
+          <figcaption class="rev__who">
+            <span class="rev__ini">{{ block.settings.initials }}</span>
+            <span>
+              <span class="rev__name">{{ block.settings.name }}</span>
+              <span class="rev__meta">{{ block.settings.meta }}</span>
+            </span>
+          </figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "From the pack"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Two thousand walks and counting"
+    },
+    {
+      "type": "text",
+      "id": "summary",
+      "label": "Summary",
+      "default": "4.9 from 2,140 reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Third winter on the same lead and the clip still snaps like it did on day one."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Ada O."
+        },
+        {
+          "type": "text",
+          "id": "initials",
+          "label": "Initials",
+          "default": "AO"
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Meta",
+          "default": "Verified buyer"
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Reviews" }]
+}
+{% endschema %}

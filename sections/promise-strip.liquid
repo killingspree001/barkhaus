@@ -1,0 +1,56 @@
+<section class="promise">
+  <div class="wrap wrap--wide">
+    <div class="promise__grid">
+      {% for block in section.blocks %}
+        <div class="promise__item" {{ block.shopify_attributes }}>
+          <span class="promise__icon">{% render 'icon', name: block.settings.icon, size: 19 %}</span>
+          <span>
+            <span class="promise__t">{{ block.settings.title }}</span>
+            <span class="promise__d">{{ block.settings.sub }}</span>
+          </span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promise strip",
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Promise",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "refresh", "label": "Returns" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "paw", "label": "Paw" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "check", "label": "Check" }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free delivery"
+        },
+        {
+          "type": "text",
+          "id": "sub",
+          "label": "Subtitle",
+          "default": "On orders over $60"
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Promise strip" }]
+}
+{% endschema %}
