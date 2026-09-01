@@ -1,34 +1,51 @@
-<section class="catband">
+<section class="section">
   <div class="wrap wrap--wide">
+    <div class="sec-head">
+      <div>
+        <span class="chip">
+          {% render 'icon', name: 'paw', size: 14 %}
+          {{ section.settings.eyebrow }}
+        </span>
+        <h2 class="h-lg sec-head__title">{{ section.settings.title }}</h2>
+      </div>
+      <a class="link-u" href="{{ section.settings.link_url }}">
+        {{ section.settings.link_label }}
+        {% render 'icon', name: 'arrow', size: 15 %}
+      </a>
+    </div>
+
     <div class="catband__grid">
       {% for block in section.blocks %}
-        <a class="catband__cell" href="{{ block.settings.url }}" {{ block.shopify_attributes }}>
-          <span class="catband__thumb">
-            <span class="ratio ratio--square">
-              {% if block.settings.image %}
-                {{
-                  block.settings.image
-                  | image_url: width: 300
-                  | image_tag: widths: '160, 300', sizes: '78px', loading: 'lazy', alt: block.settings.title
-                }}
-              {% else %}
-                <img
-                  src="{{ block.settings.fallback | asset_url }}"
-                  alt="{{ block.settings.title | escape }}"
-                  width="300"
-                  height="300"
-                  loading="lazy"
-                >
-              {% endif %}
+        <a class="catcard" href="{{ block.settings.url }}" {{ block.shopify_attributes }}>
+          <span class="catcard__frame">
+            {% if block.settings.image %}
+              {{
+                block.settings.image
+                | image_url: width: 900
+                | image_tag:
+                  widths: '400, 650, 900',
+                  sizes: '(max-width: 899px) 100vw, 31vw',
+                  loading: 'lazy',
+                  alt: block.settings.title
+              }}
+            {% else %}
+              <img
+                src="{{ block.settings.fallback | asset_url }}"
+                alt="{{ block.settings.title | escape }}"
+                width="900"
+                height="900"
+                loading="lazy"
+              >
+            {% endif %}
+          </span>
+
+          <span class="catcard__tag">
+            <span>
+              <span class="catband__label">{{ block.settings.title }}</span>
+              <span class="catband__sub">{{ block.settings.sub }}</span>
             </span>
+            <span class="catcard__go">{% render 'icon', name: 'arrow', size: 16 %}</span>
           </span>
-
-          <span>
-            <span class="catband__label">{{ block.settings.title }}</span>
-            <span class="catband__sub">{{ block.settings.sub }}</span>
-          </span>
-
-          <span class="catband__go">{{ block.settings.cta }}</span>
         </a>
       {% endfor %}
     </div>
@@ -38,45 +55,22 @@
 {% schema %}
 {
   "name": "Category band",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Chip", "default": "Shop by need" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Three things a dog actually needs" },
+    { "type": "text", "id": "link_label", "label": "Link text", "default": "See everything" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
   "blocks": [
     {
       "type": "cat",
       "name": "Category",
       "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Image"
-        },
-        {
-          "type": "text",
-          "id": "fallback",
-          "label": "Fallback asset file",
-          "default": "bh-walk.jpg"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Title",
-          "default": "Walk"
-        },
-        {
-          "type": "text",
-          "id": "sub",
-          "label": "Subtitle",
-          "default": "Collars, leads, harnesses"
-        },
-        {
-          "type": "text",
-          "id": "cta",
-          "label": "Link text",
-          "default": "Shop walk"
-        },
-        {
-          "type": "url",
-          "id": "url",
-          "label": "Link"
-        }
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "fallback", "label": "Fallback asset file", "default": "bh-walk.jpg" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Walk" },
+        { "type": "text", "id": "sub", "label": "Subtitle", "default": "Collars, leads, harnesses" },
+        { "type": "url", "id": "url", "label": "Link" }
       ]
     }
   ],
