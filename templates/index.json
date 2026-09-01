@@ -1,20 +1,32 @@
 {
   "sections": {
     "hero": {
-      "type": "hero",
+      "type": "hero-a",
       "settings": {
-        "eyebrow": "Gear for the long walk",
-        "word": "barkhaus",
-        "cta_label": "Shop the range",
+        "collection": "best-sellers",
+        "chip": "New season drop",
+        "title": "Gear that survives",
+        "title_accent": "the whole walk.",
+        "body": "Collars, leads and beds built in small runs, load tested to 180kg, and covered for two years. Made for the muddy version of your dog.",
+        "cta": "Shop the range",
         "cta_url": "/collections/all",
-        "alt_label": "New in",
-        "alt_url": "/collections/walk",
-        "note_title": "Built to be chewed on",
-        "note_body": "Every collar and lead is load tested to 180kg and covered for two years."
+        "alt": "Best sellers",
+        "alt_url": "/collections/best-sellers",
+        "rating": "4.9 from 2,140 reviews",
+        "ship": "Free delivery over $60",
+        "badge_top": "Up to",
+        "badge_big": "30%",
+        "badge_bottom": "Off bundles"
       }
     },
     "categories": {
       "type": "category-band",
+      "settings": {
+        "eyebrow": "Shop by need",
+        "title": "Three things a dog actually needs",
+        "link_label": "See everything",
+        "link_url": "/collections/all"
+      },
       "blocks": {
         "b1": {
           "type": "cat",
@@ -22,7 +34,6 @@
             "fallback": "bh-walk.jpg",
             "title": "Walk",
             "sub": "Collars, leads, harnesses",
-            "cta": "Shop walk",
             "url": "/collections/walk"
           }
         },
@@ -32,7 +43,6 @@
             "fallback": "bh-rest.jpg",
             "title": "Rest",
             "sub": "Beds, blankets, crate mats",
-            "cta": "Shop rest",
             "url": "/collections/rest"
           }
         },
@@ -42,12 +52,22 @@
             "fallback": "bh-play.jpg",
             "title": "Play",
             "sub": "Throwables and chew proof",
-            "cta": "Shop play",
             "url": "/collections/play"
           }
         }
       },
       "block_order": ["b1", "b2", "b3"]
+    },
+    "bestsellers": {
+      "type": "featured-products",
+      "settings": {
+        "collection": "best-sellers",
+        "count": 8,
+        "eyebrow": "Most walked with",
+        "title": "The pieces people come back for",
+        "link_label": "See everything",
+        "url": "/collections/all"
+      }
     },
     "promise": {
       "type": "promise-strip",
@@ -71,23 +91,14 @@
       },
       "block_order": ["p1", "p2", "p3", "p4"]
     },
-    "bestsellers": {
-      "type": "featured-products",
-      "settings": {
-        "collection": "best-sellers",
-        "count": 8,
-        "eyebrow": "Most walked with",
-        "title": "The pieces people come back for",
-        "link_label": "See everything",
-        "url": "/collections/all"
-      }
-    },
     "promo": {
       "type": "split-promo",
       "settings": {
         "eyebrow": "Why Barkhaus",
         "title": "Made for the muddy version of your dog",
         "body": "We build in small runs with saltwater rated hardware, then drag it through a winter before it ever gets a product page.",
+        "badge_big": "2yr",
+        "badge_small": "Guarantee",
         "cta": "Read our standards",
         "url": "/pages/about"
       },
@@ -154,5 +165,5 @@
       "block_order": ["r1", "r2", "r3"]
     }
   },
-  "order": ["hero", "categories", "promise", "bestsellers", "promo", "lookbook", "reviews"]
+  "order": ["hero", "categories", "bestsellers", "promise", "promo", "lookbook", "reviews"]
 }
