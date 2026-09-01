@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "eyebrow": "Since a lead snapped in February"
+      }
+    },
+    "promo": {
+      "type": "split-promo",
+      "settings": {
+        "eyebrow": "Our standards",
+        "title": "Nothing ships until it has been through a winter",
+        "body": "Mud, saltwater, a machine wash at 40, and a dog that chews. If it comes back looking tired it goes back to the bench.",
+        "badge_big": "2yr",
+        "badge_small": "Guarantee",
+        "cta": "Shop the range",
+        "url": "/collections/all"
+      },
+      "blocks": {
+        "q1": { "type": "point", "settings": { "text": "Marine grade brass, never zinc" } },
+        "q2": { "type": "point", "settings": { "text": "Webbing rated to 180kg" } },
+        "q3": { "type": "point", "settings": { "text": "Bar tacked at every stress point" } },
+        "q4": { "type": "point", "settings": { "text": "Plastic free packing, always" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"]
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "eyebrow": "From the pack",
+        "title": "What people say after a year of it",
+        "summary": "4.9 from 2,140 reviews"
+      },
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "quote": "Third winter on the same lead and the clip still snaps like it did on day one.",
+            "name": "Ada O.",
+            "initials": "AO",
+            "meta": "Verified buyer"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "quote": "Emailed about a bent ring on a Sunday and had a replacement on the Tuesday. No forms, no photos of a receipt.",
+            "name": "Tom H.",
+            "initials": "TH",
+            "meta": "Verified buyer"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "quote": "The bed survived a puppy. That is the whole review.",
+            "name": "Priya N.",
+            "initials": "PN",
+            "meta": "Verified buyer"
+          }
+        }
+      },
+      "block_order": ["r1", "r2", "r3"]
+    }
+  },
+  "order": ["main", "promo", "reviews"]
+}
