@@ -2,7 +2,10 @@
   <div class="wrap wrap--wide">
     <div class="sec-head">
       <div>
-        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <span class="chip chip--clay">
+          {% render 'icon', name: 'star', size: 14 %}
+          {{ section.settings.eyebrow }}
+        </span>
         <h2 class="h-lg sec-head__title">{{ section.settings.title }}</h2>
       </div>
       <p class="stars">

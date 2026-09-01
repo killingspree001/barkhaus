@@ -23,10 +23,18 @@
             >
           {% endif %}
         </span>
+
+        <span class="promo__badge">
+          <strong>{{ section.settings.badge_big }}</strong>
+          <span>{{ section.settings.badge_small }}</span>
+        </span>
       </div>
 
       <div class="promo__body">
-        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <span class="chip chip--dark">
+          {% render 'icon', name: 'shield', size: 14 %}
+          {{ section.settings.eyebrow }}
+        </span>
         <h2 class="h-md">{{ section.settings.title }}</h2>
         <p class="lede" style="color: rgba(246, 241, 232, 0.75);">{{ section.settings.body }}</p>
 
@@ -76,6 +84,18 @@
       "id": "body",
       "label": "Body",
       "default": "We build in small runs with saltwater rated hardware, then we drag it through a winter before it ever gets a product page."
+    },
+    {
+      "type": "text",
+      "id": "badge_big",
+      "label": "Badge big",
+      "default": "2yr"
+    },
+    {
+      "type": "text",
+      "id": "badge_small",
+      "label": "Badge small",
+      "default": "Guarantee"
     },
     {
       "type": "text",
