@@ -1,0 +1,333 @@
+{%- liquid
+  assign picked = collections[section.settings.collection].products.first
+  unless picked
+    assign picked = collections.all.products.first
+  endunless
+-%}
+
+<section class="ha">
+  <div class="wrap wrap--wide">
+    <div class="ha__grid">
+      <div class="ha__copy">
+        <span class="ha__chip">
+          {% render 'icon', name: 'paw', size: 14 %}
+          {{ section.settings.chip }}
+        </span>
+
+        <h1 class="ha__title">
+          {{ section.settings.title }}
+          <em>{{ section.settings.title_accent }}</em>
+        </h1>
+
+        <p class="ha__sub">{{ section.settings.body }}</p>
+
+        <div class="ha__cta">
+          <a class="btn btn--ink" href="{{ section.settings.cta_url }}">
+            {{ section.settings.cta }}
+            {% render 'icon', name: 'arrow', size: 17 %}
+          </a>
+          <a class="btn btn--ghost" href="{{ section.settings.alt_url }}">{{ section.settings.alt }}</a>
+        </div>
+
+        <div class="ha__proof">
+          <span class="ha__proof-item">
+            <span class="stars__row">
+              {% for i in (1..5) %}{% render 'icon', name: 'star', size: 14 %}{% endfor %}
+            </span>
+            {{ section.settings.rating }}
+          </span>
+          <span class="ha__rule"></span>
+          <span class="ha__proof-item">
+            {% render 'icon', name: 'truck', size: 16 %}
+            {{ section.settings.ship }}
+          </span>
+        </div>
+      </div>
+
+      <div class="ha__stage">
+        <div class="ha__frame">
+          {% if section.settings.image %}
+            {{
+              section.settings.image
+              | image_url: width: 1200
+              | image_tag:
+                widths: '500, 800, 1200',
+                sizes: '(max-width: 899px) 100vw, 44vw',
+                loading: 'eager',
+                fetchpriority: 'high',
+                alt: section.settings.title
+            }}
+          {% else %}
+            <img
+              src="{{ 'bh-look-3.jpg' | asset_url }}"
+              alt="{{ section.settings.title | escape }}"
+              width="900"
+              height="1098"
+              fetchpriority="high"
+            >
+          {% endif %}
+        </div>
+
+        <span class="ha__badge">
+          <span>{{ section.settings.badge_top }}</span>
+          <strong>{{ section.settings.badge_big }}</strong>
+          <span>{{ section.settings.badge_bottom }}</span>
+        </span>
+
+        {% if picked %}
+          <a class="ha__card" href="{{ picked.url }}">
+            <span class="ha__card-img">
+              {% if picked.featured_image %}
+                {{ picked.featured_image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '56px', loading: 'eager', alt: picked.title }}
+              {% endif %}
+            </span>
+            <span class="ha__card-txt">
+              <strong>{{ picked.title }}</strong>
+              <span>{{ picked.price | money }}</span>
+            </span>
+            <span class="ha__card-go">{% render 'icon', name: 'arrow', size: 15 %}</span>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .ha {
+    background: var(--sand);
+    padding-block: 56px 64px;
+    overflow: hidden;
+  }
+
+  .ha__grid {
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .ha__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding-inline: 14px;
+    border-radius: var(--pill);
+    background: var(--moss-soft);
+    color: var(--moss);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .ha__title {
+    margin: 18px 0 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(40px, 5.2vw, 74px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .ha__title em {
+    display: block;
+    font-style: normal;
+    color: var(--clay);
+  }
+
+  .ha__sub {
+    margin-top: 18px;
+    max-width: 44ch;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .ha__cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  .ha__proof {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .ha__proof-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+
+  .ha__rule {
+    width: 1px;
+    height: 18px;
+    background: var(--line);
+  }
+
+  /* stage */
+
+  .ha__stage {
+    position: relative;
+  }
+
+  .ha__frame {
+    border-radius: 260px 260px 18px 18px;
+    overflow: hidden;
+    background: var(--sand-2);
+    height: 560px;
+  }
+
+  .ha__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  .ha__badge {
+    position: absolute;
+    top: 18px;
+    right: -6px;
+    width: 116px;
+    height: 116px;
+    border-radius: var(--pill);
+    background: var(--clay);
+    color: var(--bone);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: rotate(-11deg);
+    box-shadow: 0 12px 30px rgba(23, 19, 16, 0.18);
+  }
+
+  .ha__badge span {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .ha__badge strong {
+    font-family: var(--display);
+    font-size: 30px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .ha__card {
+    position: absolute;
+    left: -26px;
+    bottom: 34px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px 10px 10px;
+    border-radius: var(--pill);
+    background: var(--paper);
+    box-shadow: 0 14px 34px rgba(23, 19, 16, 0.16);
+    max-width: 260px;
+  }
+
+  .ha__card-img {
+    width: 56px;
+    height: 56px;
+    flex: none;
+    border-radius: var(--pill);
+    overflow: hidden;
+    background: var(--bone);
+  }
+
+  .ha__card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ha__card-txt {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ha__card-txt strong {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ha__card-txt span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .ha__card-go {
+    margin-left: auto;
+    color: var(--moss);
+    display: flex;
+  }
+
+  @media (max-width: 899px) {
+    .ha__grid {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+    .ha__frame {
+      height: 400px;
+      border-radius: 180px 180px 14px 14px;
+    }
+    .ha__card {
+      left: 8px;
+    }
+    .ha__badge {
+      right: 8px;
+      width: 96px;
+      height: 96px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero A offer split",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "collection", "id": "collection", "label": "Product to feature from" },
+    { "type": "text", "id": "chip", "label": "Chip", "default": "New season drop" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Gear that survives" },
+    { "type": "text", "id": "title_accent", "label": "Accent line", "default": "the whole walk." },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Collars, leads and beds built in small runs, load tested to 180kg, and covered for two years. Made for the muddy version of your dog."
+    },
+    { "type": "text", "id": "cta", "label": "Button", "default": "Shop the range" },
+    { "type": "url", "id": "cta_url", "label": "Button link" },
+    { "type": "text", "id": "alt", "label": "Second button", "default": "Best sellers" },
+    { "type": "url", "id": "alt_url", "label": "Second link" },
+    { "type": "text", "id": "rating", "label": "Rating line", "default": "4.9 from 2,140 reviews" },
+    { "type": "text", "id": "ship", "label": "Shipping line", "default": "Free delivery over $60" },
+    { "type": "text", "id": "badge_top", "label": "Badge top", "default": "Up to" },
+    { "type": "text", "id": "badge_big", "label": "Badge big", "default": "30%" },
+    { "type": "text", "id": "badge_bottom", "label": "Badge bottom", "default": "Off bundles" }
+  ],
+  "presets": [{ "name": "Hero A offer split" }]
+}
+{% endschema %}
